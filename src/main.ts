@@ -14,8 +14,9 @@ async function bootstrap() {
   // Retrieve CLIENT_URL and ADMIN_URL from environment or config service
   const clientUrl = configService.get<string>('CLIENT_URL');
   const adminUrl = configService.get<string>('ADMIN_URL');
+  const frontendUrl = configService.get<string>('FRONTEND_URL');
 
-  const allowedOrigins = [clientUrl, adminUrl].filter(Boolean);
+  const allowedOrigins = [clientUrl, adminUrl, frontendUrl].filter(Boolean);
 
   // Enable CORS for specific origins
   app.enableCors({
